@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chord-sheet-generator"
+version = "0.1.0"
+description = "Generate guitar chord sheets from YouTube videos"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+keywords = ["guitar", "chords", "music", "youtube", "pdf"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = [
+    "yt-dlp>=2024.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "lyricsgenius>=3.0.1",
+    "reportlab>=4.0.0",
+    "Pillow>=10.0.0",
+    "click>=8.1.0",
+    "flask>=3.0.0",
+]
+
+[project.optional-dependencies]
+audio = [
+    "autochord>=0.1.5",
+    "librosa>=0.10.0",
+    "numpy>=1.24.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+chord-sheet = "chord_sheet.cli:main"
+chord-sheet-web = "chord_sheet.web.app:run_server"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/chord-sheet-generator"
+Issues = "https://github.com/yourusername/chord-sheet-generator/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "UP"]
